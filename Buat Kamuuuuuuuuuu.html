@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Warna dari style pilihanmu */
+            --bg-color: linear-gradient(135deg, #1a1a1a, #2c1a1a, #1a1a2e);
+            --text-color: #f5e6e6;
+            --accent: #ff4d6d;
+            --glass: rgba(255,255,255,0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background: var(--bg-color);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Animasi background pilihanmu */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek bintang pilihanmu */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(white 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            animation: fadeIn 1s ease-in-out forwards;
+            width: 90%;
+        }
+
+        .active { display: flex; }
+
+        /* Efek Glassmorphism Card */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 { margin: 0; color: var(--accent); font-family: 'Caveat', cursive; font-size: 45px; }
+        p { line-height: 1.6; margin-top: 15px; }
+
+        /* Tombol sesuai style kamu */
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover { transform: scale(1.05); background: #ff758c; }
+
+        /* CSS Muka Terbang */
+        .flying-face {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            animation: flyUp 5s linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Foto Utama Halaman 3 */
+        .main-photo {
+            width: 250px;
+            border-radius: 15px;
+            border: 5px solid white;
+            transform: rotate(-2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Pop-up Overlay */
+        #popupOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); display: none;
+            justify-content: center; align-items: center; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="You da one.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page active">
+        <div class="card">
+            <h1 onclick="playMusic()" style="cursor:pointer; font-size: 80px;">🎵</h1>
+            <p>Klik musiknya dulu sayang...</p>
+            <button id="btnNext1" onclick="nextPage(2)" style="display:none;">Lanjut ❤️</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="card" id="longTextContent" style="display:none;">
+            <h1>Untukmu...</h1>
+            <p>Mungkin aku belum bisa kasih yang terbaik buat kamu sekarang, 
+                tapi satu hal yang pasti, rasa sayang aku ke kamu itu tulus. 
+                Aku bakal terus berusaha buat kamu. Terima kasih ya sudah ada di samping aku.</p>
+            <button onclick="nextPage(3)">Lihat Ini...</button>
+        </div>
+    </div>
+
+    <div id="popupOverlay">
+        <div class="card">
+            <h3>Ada pesan buat kamu!</h3>
+            <button onclick="closePopup()">Buka Sekarang</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <img src="Qori.jpeg" class="main-photo">
+        <h1 style="margin-top:20px;">the best person i met</h1>
+    </div>
+
+    <script>
+        const audio = document.getElementById("myAudio");
+
+        function playMusic() {
+            audio.play();
+            document.getElementById("btnNext1").style.display = "inline-block";
+        }
+
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            
+            if(n === 2) {
+                setTimeout(() => {
+                    document.getElementById('popupOverlay').style.display = 'flex';
+                }, 500);
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').style.display = 'none';
+            document.getElementById('longTextContent').style.display = 'block';
+        }
+
+        
+        function createFace() {
+            const face = document.createElement('img');
+            face.src = 'foto.jpeg'; // Ganti dengan muka.png atau muka.jpg sesuai filemu
+            face.className = 'flying-face';
+            face.style.left = Math.random() * 100 + 'vw';
+            
+            // Ukuran acak
+            const size = Math.random() * 40 + 30 + 'px';
+            face.style.width = size;
+            face.style.height = size;
+            
+            document.body.appendChild(face);
+            setTimeout(() => face.remove(), 5000);
+        }
+
+        // Jalankan muka terbang setiap 0.4 detik
+        setInterval(createFace, 400); 
+    </script>
+</body>
+</html>
